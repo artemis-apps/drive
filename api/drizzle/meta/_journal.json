@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796312049146,
+      "tag": "0000_modern_marvel_zombies",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796387644771,
+      "tag": "0001_overconfident_cassandra_nova",
+      "breakpoints": true
+    }
+  ]
+}
