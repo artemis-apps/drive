@@ -2,6 +2,6 @@
   "id": "drive",
   "name": "Drive",
   "description": "Files and folders, shared with the people you choose.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "icon": "icon.svg"
 }
