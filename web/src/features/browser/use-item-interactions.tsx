@@ -1,5 +1,10 @@
 import { entityKey, useAppSession } from '@ismou-workspace/app-react';
-import { FileTypeIcon, SELECTABLE_ATTRIBUTE, useDragSource, useDropTarget } from '@ismou-workspace/ui';
+import {
+  FileTypeIcon,
+  SELECTABLE_ATTRIBUTE,
+  useDragSource,
+  useDropTarget,
+} from '@ismou-workspace/ui';
 import { UserIcon } from '@phosphor-icons/react';
 import type * as React from 'react';
 import { thumbnailUrl } from '../../api/drive-items.api';

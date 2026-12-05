@@ -1,5 +1,8 @@
 import { useHasPermission } from '@ismou-workspace/app-react';
-import { DRIVE_ITEM_OPERATIONS, isTrashed as isTrashedData } from '@ismou-workspace/drive-contracts';
+import {
+  DRIVE_ITEM_OPERATIONS,
+  isTrashed as isTrashedData,
+} from '@ismou-workspace/drive-contracts';
 import { type EntityMenuAction, toast } from '@ismou-workspace/ui';
 import { navigateToUrl } from '@ismou-workspace/web-kit';
 import {
