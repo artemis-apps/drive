@@ -74,6 +74,23 @@ describe('spaces', () => {
     // The home page is the first space's drive.
     expect(router.state.location.pathname).toBe('/spaces/drive');
   });
+
+  it("unfolds each space's My Drive into that space's folders only", async () => {
+    const cloud: ProviderSummary = { ...DRIVE_PROVIDER, id: 'cloud', name: 'Cloud' };
+    const photos = { ...driveEntity('Photos'), providerId: cloud.id };
+    renderDriveApp({ items: [PROJECTS, photos], providers: [DRIVE_PROVIDER, cloud] });
+    await itemNamed('Projects');
+
+    const sidebar = navigation();
+    // The first space starts unfolded: its folder, never the other space's.
+    expect(await within(sidebar).findByRole('link', { name: 'Projects' })).toBeDefined();
+    expect(within(sidebar).queryByRole('link', { name: 'Photos' })).toBeNull();
+
+    // The other space's My Drive, still folded.
+    fireEvent.click(within(sidebar).getByRole('button', { name: 'Show the folders of My Drive' }));
+    expect(await within(sidebar).findAllByRole('link', { name: 'Photos' })).toHaveLength(1);
+    expect(within(sidebar).getAllByRole('link', { name: 'Projects' })).toHaveLength(1);
+  });
 });
 
 describe('the drive', () => {

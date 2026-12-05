@@ -115,7 +115,8 @@ function MyDriveNode({ space }: { space: string }) {
   const moves = useDriveMoves();
   const key = placeKey(space, 'my-drive');
   const expanded = tree.isExpanded(key);
-  const top = useTopItems({ enabled: expanded });
+  // This space's own top folders only: every drive's come in the same list.
+  const top = useTopItems({ space, enabled: expanded });
   const target = moves.rootTargetOf(space);
   const drop = useDropTarget({
     id: `drive-tree:${key}`,
